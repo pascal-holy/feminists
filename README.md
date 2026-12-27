@@ -4,6 +4,9 @@ A static website for browsing the 189 women and gender-equality pioneers in
 `historic_feminists.xlsx` on an interactive timeline, with the milestones from
 the workbook's Milestones sheet placed beside them.
 
+**Live:** <https://pascal-holy.github.io/feminists/> — the repository is
+published by GitHub Pages from the `main` branch.
+
 ## Open it
 
 Open `index.html` in a browser. It is one self-contained file, with the styles,
@@ -81,6 +84,23 @@ That script talks to en.wikipedia.org and commons.wikimedia.org. It stores the
 lead image of each person's article (down to 320 px, as a JPEG if Pillow is
 installed) and records the author, licence and file page it came from. People
 who already have a portrait are skipped.
+
+## Publishing
+
+GitHub Pages serves the `main` branch of
+<https://github.com/pascal-holy/feminists> as a static site, so the site goes
+live whenever the built `index.html` is pushed:
+
+```
+python3 scripts/build.py
+git add -A
+git commit -m "..."
+git push
+```
+
+The build output is what is published, so the rebuild has to happen before the
+commit. Pages picks the commit up within a minute; `index.html` is a single
+file of about 6.6 MB, because the portraits are inlined into it.
 
 ## Notes
 
