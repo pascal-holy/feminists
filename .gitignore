@@ -1,0 +1,9 @@
+# Working folders of the local test and research runs
+.verify/
+.work/
+__pycache__/
+*.pyc
+
+# Leftovers from a build
+*.tmp
+*.bak

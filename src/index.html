@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feminists — a timeline of 189 pioneers</title>
+  <meta name="description" content="Browse 189 women and gender-equality pioneers on an interactive timeline, from Enheduanna (c. 2300 BCE) to today.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236a2c91'/%3E%3Cpath d='M5 20c4-7 7-7 11 0s7 7 11 0' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Pick the theme before first paint so the page never flashes.
+    (function () {
+      try {
+        var stored = localStorage.getItem('feminists-theme');
+        var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#explorer">Skip to the timeline</a>
+
+  <header class="masthead">
+    <div class="mast-inner">
+      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>A timeline · 2300 BCE — today</p>
+      <h1>Feminists</h1>
+      <p class="lede">189 women and gender-equality pioneers, from Enheduanna, the earliest named author, to Malala Yousafzai — laid out across more than four thousand years.</p>
+      <dl class="stats" id="stats">
+        <div><dt>People</dt><dd>189</dd></div>
+        <div><dt>Eras</dt><dd>7</dd></div>
+        <div><dt>Regions</dt><dd>8</dd></div>
+        <div><dt>Living</dt><dd>35</dd></div>
+      </dl>
+      <a class="cta" href="#explorer">Explore the timeline
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <svg class="waves" id="waves" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </header>
+
+  <main>
+    <section class="explorer" id="explorer" aria-label="Timeline explorer">
+      <div class="pin" id="pin">
+        <div class="controls" id="controls">
+          <div class="toolbar">
+            <div class="search">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.6 10.6 3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input id="search" type="search" placeholder="Search name, place, work…" autocomplete="off" spellcheck="false" aria-label="Search people">
+              <kbd aria-hidden="true">/</kbd>
+            </div>
+
+            <div class="filters" id="filters">
+              <div class="filter" data-facet="era">
+                <button class="filter-btn" type="button" aria-expanded="false" aria-controls="menu-era">
+                  <span>Era</span><span class="badge" hidden></span>
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="menu" id="menu-era" hidden></div>
+              </div>
+              <div class="filter" data-facet="region">
+                <button class="filter-btn" type="button" aria-expanded="false" aria-controls="menu-region">
+                  <span>Region</span><span class="badge" hidden></span>
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="menu" id="menu-region" hidden></div>
+              </div>
+              <div class="filter" data-facet="category">
+                <button class="filter-btn" type="button" aria-expanded="false" aria-controls="menu-category">
+                  <span>Category</span><span class="badge" hidden></span>
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="menu" id="menu-category" hidden></div>
+              </div>
+              <div class="filter" data-facet="status">
+                <button class="filter-btn" type="button" aria-expanded="false" aria-controls="menu-status">
+                  <span>Status</span><span class="badge" hidden></span>
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="menu" id="menu-status" hidden></div>
+              </div>
+            </div>
+
+            <div class="toolbar-end">
+              <div class="seg" role="group" aria-label="View">
+                <button type="button" data-view="timeline" aria-pressed="true">Timeline</button>
+                <button type="button" data-view="lifelines" aria-pressed="false">Lifelines</button>
+              </div>
+              <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+                <svg class="icon-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <svg class="icon-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16.2 12.3A6.6 6.6 0 0 1 7.7 3.8a6.6 6.6 0 1 0 8.5 8.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="statusbar">
+            <p class="count" id="count" aria-live="polite">Showing all 189</p>
+            <div class="chips" id="chips"></div>
+            <button class="reset" id="reset" type="button" hidden>Clear filters</button>
+            <button class="ms-toggle" id="ms-toggle" type="button" aria-pressed="true">
+              <svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M5 .6 9.4 5 5 9.4.6 5Z" fill="currentColor"/></svg>Milestones
+            </button>
+          </div>
+        </div>
+
+        <div class="view view-timeline" id="view-timeline">
+          <div class="track" id="track" tabindex="0" role="region" aria-label="Timeline, in order of birth. Use the arrow keys to scroll.">
+            <div class="rail" id="rail" role="group" aria-label="Milestones on the timeline" hidden></div>
+            <div class="canvas" id="canvas">
+              <div class="bands" id="bands" aria-hidden="true"></div>
+              <div class="axis" id="axis" aria-hidden="true"></div>
+              <ol class="cards" id="cards"></ol>
+              <div class="band-labels" id="band-labels" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="empty" id="empty" hidden>
+            <p>No one matches these filters.</p>
+            <button class="btn" type="button" data-reset>Clear filters</button>
+          </div>
+          <div class="minimap" id="minimap">
+            <div class="mm-label"><span>Viewing</span><output id="mm-range">2300 BCE – 630 BCE</output></div>
+            <svg id="mm-svg" role="presentation"></svg>
+          </div>
+        </div>
+
+        <div class="view view-lifelines" id="view-lifelines" hidden>
+          <p class="ll-intro">Each bar is a life, from birth to death; bars that fade out at the right are people still living, and the dots on a bar mark the dated works and achievements on it. The thin vertical lines are milestones. Move across the chart to see who was alive in any year.
+            <span class="ll-legend" id="ll-legend"></span>
+          </p>
+          <div class="ll" id="ll">
+            <div class="ll-head">
+              <div class="ll-corner" aria-hidden="true">Born</div>
+              <div class="ll-axis" id="ll-axis">
+                <div class="ll-scale" id="ll-scale" aria-hidden="true"></div>
+                <div class="ll-flags" id="ll-flags"></div>
+              </div>
+            </div>
+            <div class="ll-body" id="ll-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About this timeline</h2>
+      <div class="about-grid">
+        <div>
+          <h3>How to read it</h3>
+          <p>The axis is the year of birth, and every person’s year is printed on it. Before 1800 distance is time; from 1800 on, each person gets the same amount of space, so the crowded nineteenth and twentieth centuries stay readable. Scroll down to move along the timeline, or drag it, use the arrow keys, or jump with the bar at the bottom. The strip above the cards marks dated milestones; click one for what happened. <strong>Lifelines</strong> shows the same people as spans from birth to death, with a dot on each bar for every dated work or achievement.</p>
+        </div>
+        <div>
+          <h3>Where the data comes from</h3>
+          <p>Dates, nationality and the quoted summary for each person come from the English Wikipedia article for that person, retrieved through the MediaWiki API on 24 December 2026. Region, era, category, focus and key works are editorial selections, cross-checked against the source text. The milestone dates were checked against the Wikipedia articles named in the workbook’s Milestones sheet. Portraits are the lead images from the same articles, stored with the site and credited beside each portrait; nothing is fetched when the page loads.</p>
+        </div>
+        <div>
+          <h3>What to know</h3>
+          <p>Dates marked “c.” are approximate, and some figures — Amina of Zazzau, the Trưng sisters — are known mainly from tradition. Where the source gives no birth year, the person is placed at an approximate position and marked with a hollow dot. The wave labels follow the conventional Western periodisation: an editorial guide, not a claim about how every figure understood herself. The list aims for breadth rather than a ranking. Milestones are a selection, not a full history, and follow the same waves.</p>
+        </div>
+        <div>
+          <h3>Sources</h3>
+          <ul class="sources">
+            <li><a href="https://en.wikipedia.org/w/api.php" target="_blank" rel="noopener">English Wikipedia, article introductions</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/History_of_feminism" target="_blank" rel="noopener">History of feminism</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/First-wave_feminism" target="_blank" rel="noopener">First-wave feminism</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Second-wave_feminism" target="_blank" rel="noopener">Second-wave feminism</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Third-wave_feminism" target="_blank" rel="noopener">Third-wave feminism</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Fourth-wave_feminism" target="_blank" rel="noopener">Fourth-wave feminism</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/List_of_women%27s_rights_activists" target="_blank" rel="noopener">List of women’s rights activists</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Data: <a href="../historic_feminists.xlsx">historic_feminists.xlsx</a> — <span id="foot-count">189</span> entries, compiled 24 December 2026. Text and figures are drawn from the workbook; see its “Sources” sheet for method and limits.</p>
+  </footer>
+
+  <aside class="detail" id="detail" aria-labelledby="detail-name" hidden>
+    <div class="detail-top">
+      <div class="detail-nav">
+        <button class="icon-btn" id="detail-prev" type="button" aria-label="Previous person">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" id="detail-next" type="button" aria-label="Next person">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" id="detail-close" type="button" aria-label="Close details">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="detail-body" id="detail-body"></div>
+  </aside>
+
+  <div class="sr-only" id="announcer" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">This timeline needs JavaScript to draw itself. The underlying data is in <a href="../data/feminists.json">data/feminists.json</a>.</p>
+  </noscript>
+
+  <script src="../data/feminists.js"></script>
+  <script src="../data/milestones.js"></script>
+  <script src="../data/portraits.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
